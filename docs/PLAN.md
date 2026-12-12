@@ -138,17 +138,17 @@ A small typed API client in `dashboard/src/api.ts` holds the response types; no 
 
 **What it builds.**
 
-- **Live steps** on the claim page: while a claim is `in_progress`, the page polls `list_steps` and the claim every second and shows each step as it arrives (which tool the agent called, a short form of what came back, and its final answer). It stops polling once the claim leaves `in_progress`. The queue also refreshes every few seconds so states change in front of the team.
+- **Live steps** on the claim page: the page polls `list_steps` and the claim every second and shows each step as it arrives (which tool the agent called, a short form of what came back, and its final answer). It stops polling once the agent's final answer arrives, so the payment attempt that follows a decision still shows. The queue also refreshes every few seconds so states change in front of the team.
 - **Sign-off**: on an `awaiting_sign_off` claim, the page shows the held payout, a handler picker from `list_handlers` and a Sign off button that calls `sign_off_claim`. Afterward it shows who signed off and when.
 - **The agent's instructions**: a third view at `#/instructions` showing the text from `get_instructions`, read only.
 
 **Success criteria**
 
-- [ ] `vitest` tests cover the steps list, the polling stopping when a claim is decided, the sign-off flow and the instructions page.
-- [ ] `npm run check:ts` passes.
-- [ ] In the browser with the Playwright MCP server: with the claim page open, run `uv run -m agent <a waiting claim>` in a terminal and watch its steps appear and its state change to decided or awaiting sign-off without reloading.
-- [ ] In the browser: find a claim the agent has put in `awaiting_sign_off`, sign it off as Dana Whitfield, and see it become decided and paid. (If no real run lands there, seed one with the API: start, decide approve at $1,250.00.)
-- [ ] In the browser: the instructions page shows the agent's instructions and has nothing to edit.
+- [x] `vitest` tests cover the steps list, the polling stopping at the agent's answer, the sign-off flow and the instructions page.
+- [x] `npm run check:ts` passes.
+- [x] In the browser with the Playwright MCP server: with the claim page open, run `uv run -m agent <a waiting claim>` in a terminal and watch its steps appear and its state change to decided or awaiting sign-off without reloading.
+- [x] In the browser: find a claim the agent has put in `awaiting_sign_off`, sign it off as Dana Whitfield, and see it become decided and paid. (If no real run lands there, seed one with the API: start, decide approve at $1,250.00.)
+- [x] In the browser: the instructions page shows the agent's instructions and has nothing to edit.
 
 ## Phase 6: end-to-end tests and handover
 

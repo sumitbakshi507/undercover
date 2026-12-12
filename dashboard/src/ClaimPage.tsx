@@ -1,6 +1,20 @@
-import { useApi, type Claim, type Customer, type Policy } from "./api";
+import {
+  useApi,
+  type Claim,
+  type Customer,
+  type Policy,
+  type Step,
+} from "./api";
 import { label, money } from "./format";
+import { SignedOffBy, SignOffForm } from "./SignOff";
 import { StatusBadge } from "./StatusBadge";
+import { Steps } from "./Steps";
+
+const POLL_MS = 1000;
+
+function pollUntilAnswered(steps: Step[] | undefined): number {
+  return steps?.at(-1)?.kind === "answer" ? 0 : POLL_MS;
+}
 
 function DecisionPanel({ claim }: Readonly<{ claim: Claim }>) {
   const { decision } = claim;
@@ -15,6 +29,7 @@ function DecisionPanel({ claim }: Readonly<{ claim: Claim }>) {
           </p>
           <p>{decision.reason}</p>
           <p className="muted">{decision.policy_section}</p>
+          {claim.sign_off && <SignedOffBy signOff={claim.sign_off} />}
           {claim.payment && (
             <p>
               Paid <span className="mono">{money(claim.payment.amount)}</span>{" "}
@@ -92,7 +107,15 @@ function HistoryPanel({ customerId }: Readonly<{ customerId: string }>) {
 }
 
 export function ClaimPage({ claimId }: Readonly<{ claimId: string }>) {
-  const { data: claim, failed } = useApi<Claim>(`/api/claims/${claimId}`);
+  const { data: steps } = useApi<Step[]>(
+    `/api/claims/${claimId}/steps`,
+    pollUntilAnswered,
+  );
+  const {
+    data: claim,
+    failed,
+    reload,
+  } = useApi<Claim>(`/api/claims/${claimId}`, pollUntilAnswered(steps));
 
   if (failed) return <p>Claim {claimId} could not be loaded.</p>;
   if (!claim) return <p>Loading {claimId}</p>;
@@ -112,7 +135,11 @@ export function ClaimPage({ claimId }: Readonly<{ claimId: string }>) {
       </p>
       <div className="columns">
         <div>
+          {claim.status === "awaiting_sign_off" && (
+            <SignOffForm claim={claim} onSignedOff={reload} />
+          )}
           <DecisionPanel claim={claim} />
+          <Steps steps={steps} />
           <section className="panel">
             <h2>The customer&apos;s story</h2>
             <p>{claim.story}</p>

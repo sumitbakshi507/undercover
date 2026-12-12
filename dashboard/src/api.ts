@@ -121,8 +121,12 @@ export interface Loaded<T> {
   reload: () => void;
 }
 
-export function useApi<T>(path: string, intervalMs = 0): Loaded<T> {
+export function useApi<T>(
+  path: string,
+  interval: number | ((data: T | undefined) => number) = 0,
+): Loaded<T> {
   const [data, setData] = useState<T>();
+  const intervalMs = typeof interval === "number" ? interval : interval(data);
   const [failed, setFailed] = useState(false);
   const [version, setVersion] = useState(0);
 

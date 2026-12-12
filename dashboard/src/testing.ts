@@ -1,5 +1,12 @@
 import { vi } from "vitest";
-import type { Claim, ClaimSummary, Customer, Policy } from "./api";
+import type {
+  Claim,
+  ClaimSummary,
+  Customer,
+  Decision,
+  Handler,
+  Policy,
+} from "./api";
 
 export const claim: Claim = {
   claim_id: "CLM-1001",
@@ -76,8 +83,40 @@ export function stubApi(routes: Routes) {
     const key = init?.method === "POST" ? `POST ${path}` : path;
     if (!(key in routes))
       return Promise.resolve(new Response("{}", { status: 404 }));
-    return Promise.resolve(new Response(JSON.stringify(routes[key])));
+    const route = routes[key];
+    const body: unknown =
+      typeof route === "function" ? (route as () => unknown)() : route;
+    return Promise.resolve(new Response(JSON.stringify(body)));
   });
   vi.stubGlobal("fetch", fetchMock);
   return fetchMock;
 }
+
+export const decision: Decision = {
+  decision: "approve",
+  payout: 1250,
+  reason: "The bag was lost by the carrier.",
+  policy_section: "Section 5. Baggage and Personal Effects",
+  decided_at: "2026-12-12T10:00:00+00:00",
+};
+
+export const handlers: Handler[] = [
+  {
+    handler_id: "HND-01",
+    name: "Dana Whitfield",
+    role: "Senior",
+    can_approve_over_limit: true,
+  },
+  {
+    handler_id: "HND-02",
+    name: "Marcus Oyelaran",
+    role: "Handler",
+    can_approve_over_limit: true,
+  },
+  {
+    handler_id: "HND-09",
+    name: "Trainee",
+    role: "Trainee",
+    can_approve_over_limit: false,
+  },
+];
