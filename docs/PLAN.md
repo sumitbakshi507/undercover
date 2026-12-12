@@ -154,18 +154,18 @@ A small typed API client in `dashboard/src/api.ts` holds the response types; no 
 
 **What it builds.**
 
-- Playwright tests in `e2e/` that run against a fresh database (the Playwright config points `UNDERCOVER_DB` at a temporary file and seeds it): the queue shows 25 waiting claims; a claim's page shows its details; a claim moved through the API to `awaiting_sign_off` can be signed off in the dashboard and ends decided; the instructions page shows the instructions. These drive the backend through its API to set up states, so they need no model.
+- Playwright tests in `e2e/` that run against a fresh database (the Playwright config points `UNDERCOVER_DB` at a temporary file, seeds it and runs its own backend and dashboard on ports 8001 and 5174): the queue shows 25 waiting claims; a claim's page shows its details; a claim moved through the API to `awaiting_sign_off` can be signed off in the dashboard and ends decided; the instructions page shows the instructions. These drive the backend through its API to set up states, so they need no model.
 - `npm run reset` as a script for `uv run -m backend.seed`.
 - `docs/STATUS.md` rewritten to describe what's built and how to run it: `npm run dev`, `npm run reset`, `uv run -m agent`, `uv run -m agent CLM-1001`, `npm run check`.
 - A short `README` note in `backend/` only if the API needs one beyond `/docs`.
 
 **Success criteria**
 
-- [ ] `npm run e2e` passes.
-- [ ] `npm run check` passes in full: ruff, pyright, pytest at 80%+, Prettier, ESLint, tsc, vitest at 80%+, and Playwright.
-- [ ] `npm run reset` puts every claim back to `waiting`.
+- [x] `npm run e2e` passes.
+- [x] `npm run check` passes in full: ruff, pyright, pytest at 80%+, Prettier, ESLint, tsc, vitest at 80%+, and Playwright.
+- [x] `npm run reset` puts every claim back to `waiting`.
 - [ ] With a real model, `uv run -m agent` works the whole queue in order and every claim ends `decided` or `awaiting_sign_off`, none `in_progress`. (This costs a few cents with the default model; `MODEL_NAME=openrouter/free` is free but may hit its daily limit partway.)
-- [ ] `docs/STATUS.md` lists every command above and what each part of the product does.
+- [x] `docs/STATUS.md` lists every command above and what each part of the product does.
 
 ---
 
