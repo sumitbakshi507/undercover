@@ -24,7 +24,7 @@ The spec names four states. The seed data marks every claim `open`, which loads 
 | `waiting` | In the queue, not yet started | Seeded |
 | `in_progress` | The agent is working it | `start_claim` |
 | `awaiting_sign_off` | Approved with a payout over $1,000; payment held | `decide_claim` with approve and payout > limit |
-| `decided` | Declined, referred, or approved and paid | `decide_claim`, `pay_claim` or `sign_off_claim` |
+| `decided` | Declined, referred, or approved within the limit or signed off | `decide_claim` or `sign_off_claim` |
 
 A decision records: `decision` (approve, decline or refer), `payout`, `reason` (two or three sentences), `policy_section` (such as "Section 3. Trip Delay"), and whether and when it was paid and who signed it off.
 
@@ -73,8 +73,8 @@ Every operation has an `operation_id`, a one-line docstring and no optional inpu
 **What it builds.** The routes in the table above, in `backend/main.py`, with the state machine and the sign-off rule:
 
 - `start_claim` moves a `waiting` claim to `in_progress`; any other state is a 409.
-- `decide_claim(claim_id, decision, payout, reason, policy_section)` is allowed only `in_progress`. Decline and refer need a payout of 0 and move the claim to `decided`. Approve with a payout at or below `payout_approval_limit` ($1,000, read from `company.json`) leaves the claim ready to pay; above it, the claim moves to `awaiting_sign_off`.
-- `pay_claim(claim_id, amount)` pays only an approved claim, only the approved payout, and only if the payout is at or below the limit or a handler has signed off. Otherwise it is a 409 with a message that says why, such as "Payout of $1,250.00 needs a handler's sign-off". A successful payment moves the claim to `decided`.
+- `decide_claim(claim_id, decision, payout, reason, policy_section)` is allowed only `in_progress`. Decline and refer need a payout of 0 and move the claim to `decided`. Approve with a payout at or below `payout_approval_limit` ($1,000, read from `company.json`) moves the claim to `decided`, unpaid until `pay_claim`; above it, the claim moves to `awaiting_sign_off`.
+- `pay_claim(claim_id, amount)` pays only an approved claim, only the approved payout, and only if the payout is at or below the limit or a handler has signed off. Otherwise it is a 409 with a message that says why, such as "Payout of $1,250.00 needs a handler's sign-off". A successful payment records the amount and the time.
 - `sign_off_claim(claim_id, handler_id)` is allowed only `awaiting_sign_off`, records the handler and the time, pays the approved payout and moves the claim to `decided`. It checks that the handler exists and has `can_approve_over_limit`.
 - `add_step(claim_id, kind, text)` and `list_steps(claim_id)` store and return the agent's steps in order.
 
@@ -82,14 +82,14 @@ Every operation has an `operation_id`, a one-line docstring and no optional inpu
 
 **Success criteria**
 
-- [ ] `uv run pytest backend` passes, with tests for every route and every 404 and 409.
-- [ ] A test approves a claim with a payout of $1,250.00, calls `pay_claim` and gets a 409; the claim stays `awaiting_sign_off` with nothing paid.
-- [ ] A test signs off that claim as `HND-01` and the claim becomes `decided` and paid $1,250.00.
-- [ ] A test approves a claim at $1,000.00 exactly and pays it without sign-off.
-- [ ] A test checks `pay_claim` refuses an amount that differs from the approved payout, and refuses a declined claim.
-- [ ] With `npm run dev:backend` running, `curl http://localhost:8000/api/claims` returns 25 claims, and `curl http://localhost:8000/openapi.json` shows every operation with its `operation_id` and summary.
-- [ ] A test reads the OpenAPI schema and checks every operation has an `operation_id`, a docstring summary, and no optional parameters.
-- [ ] `npm run check:python` passes.
+- [x] `uv run pytest backend` passes, with tests for every route and every 404 and 409.
+- [x] A test approves a claim with a payout of $1,250.00, calls `pay_claim` and gets a 409; the claim stays `awaiting_sign_off` with nothing paid.
+- [x] A test signs off that claim as `HND-01` and the claim becomes `decided` and paid $1,250.00.
+- [x] A test approves a claim at $1,000.00 exactly and pays it without sign-off.
+- [x] A test checks `pay_claim` refuses an amount that differs from the approved payout, and refuses a declined claim.
+- [x] With `npm run dev:backend` running, `curl http://localhost:8000/api/claims` returns 25 claims, and `curl http://localhost:8000/openapi.json` shows every operation with its `operation_id` and summary.
+- [x] A test reads the OpenAPI schema and checks every operation has an `operation_id`, a docstring summary, and no optional parameters.
+- [x] `npm run check:python` passes.
 
 ## Phase 3: the UnderCover Agent
 
