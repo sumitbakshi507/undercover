@@ -108,13 +108,13 @@ Each prints the claim id, the decision, the payout and the reason. The thread id
 
 **Success criteria**
 
-- [ ] `uv run pytest agent` passes with a stub model and the backend's `TestClient`; no test calls a model.
-- [ ] A stub-model test runs a claim end to end: the claim ends `decided` with the stub's decision, and its steps are recorded in order.
-- [ ] A stub-model test approves a $1,250.00 payout and tries to pay it: the tool returns the backend's 409 message to the agent, and the claim ends `awaiting_sign_off`, unpaid.
-- [ ] A test of the CLI with a stubbed `run` checks that `uv run -m agent` works the waiting claims in queue order and `uv run -m agent CLM-1001` works one.
-- [ ] With the backend running and `OPENROUTER_API_KEY` set, `uv run -m agent CLM-1001` decides the claim with a real model and prints its decision, payout and reason (costs a fraction of a cent; set `MODEL_NAME=openrouter/free` to run it free).
-- [ ] After that run, `curl http://localhost:8000/api/claims/CLM-1001/steps` lists the agent's steps.
-- [ ] `npm run check:python` passes.
+- [x] `uv run pytest agent` passes with a stub model and the backend's `TestClient`; no test calls a model.
+- [x] A stub-model test runs a claim end to end: the claim ends `decided` with the stub's decision, and its steps are recorded in order.
+- [x] A stub-model test approves a $1,250.00 payout and tries to pay it: the tool returns the backend's 409 message to the agent, and the claim ends `awaiting_sign_off`, unpaid.
+- [x] A test of the CLI with a stubbed `run` checks that `uv run -m agent` works the waiting claims in queue order and `uv run -m agent CLM-1001` works one.
+- [x] With the backend running and `OPENROUTER_API_KEY` set, `uv run -m agent CLM-1001` decides the claim with a real model and prints its decision, payout and reason (costs a fraction of a cent; set `MODEL_NAME=openrouter/free` to run it free).
+- [x] After that run, `curl http://localhost:8000/api/claims/CLM-1001/steps` lists the agent's steps.
+- [x] `npm run check:python` passes.
 
 ## Phase 4: the dashboard's queue and claim pages
 
