@@ -129,10 +129,10 @@ A small typed API client in `dashboard/src/api.ts` holds the response types; no 
 
 **Success criteria**
 
-- [ ] `vitest` tests render the queue and the claim page with a stubbed `fetch` and pass with coverage at or above 80%.
-- [ ] `npm run check:ts` passes (Prettier, ESLint, tsc strict, vitest).
-- [ ] In the browser with the Playwright MCP server, with `npm run dev`: the queue at `http://localhost:5173` shows 25 claims and their states; clicking `CLM-1001` opens its page with the story, items, documents, policy and history; after Phase 3's run it shows the decision, payout and reason.
-- [ ] A screenshot checks the brand: Instrument Sans text, JetBrains Mono ids and amounts, panels rounded with no outline, page background `#F0F4F5`.
+- [x] `vitest` tests render the queue and the claim page with a stubbed `fetch` and pass with coverage at or above 80%.
+- [x] `npm run check:ts` passes (Prettier, ESLint, tsc strict, vitest).
+- [x] In the browser with the Playwright MCP server, with `npm run dev`: the queue at `http://localhost:5173` shows 25 claims and their states; clicking `CLM-1001` opens its page with the story, items, documents, policy and history; after Phase 3's run it shows the decision, payout and reason.
+- [x] A screenshot checks the brand: Instrument Sans text, JetBrains Mono ids and amounts, panels rounded with no outline, page background `#F0F4F5`.
 
 ## Phase 5: live steps, sign-off and the instructions
 

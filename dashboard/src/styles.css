@@ -1,0 +1,275 @@
+:root {
+  --sea-green: #06d6a0;
+  --marigold: #ffc145;
+  --coral: #f78c6b;
+  --cerulean: #118ab2;
+  --raspberry: #ef476f;
+  --midnight: #073b4c;
+  --sea-mist: #cdd8db;
+  --page: #f0f4f5;
+  --panel: #ffffff;
+  --ink: var(--midnight);
+  --muted: #4d6f7a;
+  --accent-ink: #047857;
+  --row: #e3eaec;
+  color-scheme: light dark;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--page);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --page: #04232e;
+    --panel: #000000;
+    --ink: var(--sea-mist);
+    --muted: #8fa9b1;
+    --accent-ink: #5eead4;
+    --row: #0b3442;
+  }
+}
+
+body {
+  margin: 0;
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  padding: 1rem 2rem;
+}
+
+header nav {
+  margin-left: auto;
+  display: flex;
+  gap: 1.5rem;
+}
+
+a {
+  color: var(--accent-ink);
+}
+
+.brand {
+  font-weight: 700;
+  font-size: 1.4rem;
+  text-decoration: none;
+}
+
+.tagline {
+  font-family: "Instrument Serif", serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--muted);
+}
+
+main {
+  padding: 0 2rem 3rem;
+  max-width: 1400px;
+}
+
+h1 {
+  font-size: 1.6rem;
+  margin: 0.5rem 0 1rem;
+}
+
+h2 {
+  font-size: 1.15rem;
+  margin: 0 0 0.75rem;
+  color: var(--accent-ink);
+}
+
+h3 {
+  font-size: 1rem;
+  margin: 1rem 0 0.5rem;
+}
+
+.mono,
+.number {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.panel {
+  background: var(--panel);
+  border-radius: 16px;
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 0.55rem 0.5rem;
+  vertical-align: top;
+}
+
+tbody tr:nth-child(odd) {
+  background: var(--row);
+}
+
+.amount {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.total td {
+  font-weight: 600;
+}
+
+.badge {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.badge-decided {
+  background: var(--sea-green);
+  color: var(--midnight);
+}
+
+.badge-in_progress {
+  background: var(--marigold);
+  color: var(--midnight);
+}
+
+.badge-awaiting_sign_off {
+  background: var(--coral);
+  color: var(--midnight);
+}
+
+.badge-waiting {
+  background: var(--cerulean);
+  color: #ffffff;
+}
+
+.counts {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+  padding: 0;
+  margin: 0 0 1.25rem;
+}
+
+.count {
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  padding: 0.75rem 1.25rem;
+  min-width: 9rem;
+}
+
+.count .number {
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.columns {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 1.25rem;
+}
+
+@media (width < 900px) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}
+
+dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 0.4rem 1rem;
+  margin: 0;
+}
+
+dt {
+  color: var(--muted);
+}
+
+dd {
+  margin: 0;
+}
+
+.decision {
+  font-size: 1.3rem;
+  font-weight: 700;
+  margin: 0 0 0.5rem;
+}
+
+.document {
+  background: var(--row);
+  border-radius: 12px;
+  padding: 0.25rem 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.plain {
+  list-style: none;
+  padding: 0;
+}
+
+.plain li {
+  margin-bottom: 0.4rem;
+}
+
+pre.instructions {
+  white-space: pre-wrap;
+  font-family: "Instrument Sans", system-ui, sans-serif;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.steps {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.steps li {
+  padding: 0.5rem 0.75rem;
+  border-radius: 10px;
+  margin-bottom: 0.4rem;
+  background: var(--row);
+  overflow-wrap: anywhere;
+}
+
+.step-kind {
+  font-weight: 600;
+  margin-right: 0.5rem;
+}
+
+button,
+select {
+  font: inherit;
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  border: none;
+}
+
+button {
+  background: var(--sea-green);
+  color: var(--midnight);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+td.mono {
+  white-space: nowrap;
+}
