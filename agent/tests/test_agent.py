@@ -1,3 +1,6 @@
+import io
+import sys
+
 import pytest
 from fastapi.testclient import TestClient
 from langchain_core.language_models.fake_chat_models import GenericFakeChatModel
@@ -140,3 +143,20 @@ def test_cli_works_one_claim(monkeypatch, capsys):
     cli.main(["CLM-1001"])
     assert worked == ["CLM-1001"]
     assert "Section 3. Trip Delay: The delay is covered." in capsys.readouterr().out
+
+
+def test_cli_prints_any_character_on_a_windows_console(monkeypatch):
+    out = io.TextIOWrapper(io.BytesIO(), encoding="cp1252")
+    monkeypatch.setattr(sys, "stdout", out)
+
+    def run(claim_id, thread_id):
+        client = TestClient(app)
+        client.post(f"/api/claims/{claim_id}/start")
+        reason = {"reason": "Paid within 90\u202fdays."}
+        client.post(f"/api/claims/{claim_id}/decision", json=decision(420) | reason)
+        return ""
+
+    monkeypatch.setattr(cli, "run", run)
+    cli.main(["CLM-1001"])
+    out.flush()
+    assert "90\u202fdays".encode() in out.buffer.getvalue()

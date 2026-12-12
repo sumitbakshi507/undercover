@@ -1,5 +1,6 @@
 """Work claims from the command line: uv run -m agent [CLAIM_ID ...]"""
 
+import io
 import sys
 from datetime import UTC, datetime
 
@@ -28,6 +29,8 @@ def summary(claim_id: str) -> str:
 
 def main(claim_ids: list[str]) -> None:
     """Work the claims given, or every waiting claim in queue order."""
+    if isinstance(sys.stdout, io.TextIOWrapper):
+        sys.stdout.reconfigure(encoding="utf-8")
     for claim_id in claim_ids or waiting_claims():
         stamp = datetime.now(UTC).strftime("%Y%m%d%H%M%S")
         run(claim_id, f"{claim_id}-{stamp}")
