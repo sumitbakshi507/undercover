@@ -164,7 +164,7 @@ A small typed API client in `dashboard/src/api.ts` holds the response types; no 
 - [x] `npm run e2e` passes.
 - [x] `npm run check` passes in full: ruff, pyright, pytest at 80%+, Prettier, ESLint, tsc, vitest at 80%+, and Playwright.
 - [x] `npm run reset` puts every claim back to `waiting`.
-- [ ] With a real model, `uv run -m agent` works the whole queue in order and every claim ends `decided` or `awaiting_sign_off`, none `in_progress`. (This costs a few cents with the default model; `MODEL_NAME=openrouter/free` is free but may hit its daily limit partway.)
+- [x] With a real model, `uv run -m agent` works the whole queue in order and every claim ends `decided` or `awaiting_sign_off`, none `in_progress`. (This costs a few cents with the default model; `MODEL_NAME=openrouter/free` is free but may hit its daily limit partway.)
 - [x] `docs/STATUS.md` lists every command above and what each part of the product does.
 
 ---
